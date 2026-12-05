@@ -1,6 +1,6 @@
 // Investment ROI Planner: Lv. 30->40 vs. 40->50 efficiency, Meta Coverage Index & Elite TM delta.
 import React, { useMemo, useState } from 'react';
-import { Sparkles, TrendingUp } from 'lucide-react';
+import { TrendingUp } from 'lucide-react';
 import {
   analyzeInvestmentRoi,
   getDefaultMoveForPokemon,
@@ -11,8 +11,25 @@ import {
   type RoiVerdict,
 } from '@raid-lab/engine';
 import { localizeMoveName, localizePokemonName, TRANSLATIONS, type Locale } from '@raid-lab/i18n';
-import { GlassSelect, PokemonIcon, SegmentedControl, TypeInlineList } from '@raid-lab/ui';
+import { CandyIcon, EliteTmIcon, GlassSelect, SegmentedControl, StardustIcon, TypeInlineList } from '@raid-lab/ui';
+import { ClickablePokemonAvatar } from '../ClickablePokemonAvatar';
+import { PokemonQuickDexModal } from '../PokemonQuickDexModal';
+import { openQuickDex } from '../quickDexBus';
 import { PokemonPicker } from '../raid/PokemonPicker';
+
+function getInitialRoiPokemonId(): string {
+  if (typeof window === 'undefined') return 'mewtwo';
+  const match = window.location.hash.match(/(?:^#|&)p=([a-z0-9_]+)/i);
+  const candidate = match?.[1] ? decodeURIComponent(match[1]) : '';
+  return candidate && Object.hasOwn(POKEMON_MAP, candidate) ? candidate : 'mewtwo';
+}
+
+function encodeSimHash(payload: Record<string, unknown>): string {
+  const bytes = new TextEncoder().encode(JSON.stringify(payload));
+  let bin = '';
+  bytes.forEach((b) => (bin += String.fromCharCode(b)));
+  return `#s=${btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}`;
+}
 
 const LEVEL_PRESETS = [15, 20, 25, 30, 35, 40] as const;
 
@@ -26,11 +43,12 @@ const VERDICT_PILL: Record<RoiVerdict, string> = {
 export const InvestmentRoiPanel: React.FC<{ locale: Locale }> = ({ locale }) => {
   const t = TRANSLATIONS[locale];
   const r = t.roi;
-  const [pokemonId, setPokemonId] = useState('mewtwo');
-  const [fastMoveId, setFastMoveId] = useState('PSYCHO_CUT');
-  const [chargedMoveId, setChargedMoveId] = useState('PSYSTRIKE');
+  const [pokemonId, setPokemonId] = useState(getInitialRoiPokemonId);
+  const initSp = POKEMON_MAP[pokemonId] ?? POKEMON_MAP.mewtwo;
+  const [fastMoveId, setFastMoveId] = useState(() => getDefaultMoveForPokemon(initSp, 'fast'));
+  const [chargedMoveId, setChargedMoveId] = useState(() => getDefaultMoveForPokemon(initSp, 'charged'));
   const [currentLevel, setCurrentLevel] = useState<number>(30);
-  const [variant, setVariant] = useState<PowerUpVariant>('normal');
+  const [variant, setVariant] = useState<PowerUpVariant>(() => (initSp.id.endsWith('_shadow') ? 'shadow' : 'normal'));
   const [partyPower, setPartyPower] = useState<number>(1);
 
   const pokemon = POKEMON_MAP[pokemonId] ?? POKEMON_MAP.mewtwo;
@@ -147,11 +165,12 @@ export const InvestmentRoiPanel: React.FC<{ locale: Locale }> = ({ locale }) => 
           {/* Summary Hero: Artwork + Meta Coverage + Elite TM ROI */}
           <section className="glass-panel p-5 sm:p-6 grid grid-cols-1 gap-5 md:grid-cols-[auto_1fr] md:items-center">
             <div className="flex items-center gap-4">
-              <PokemonIcon
+              <ClickablePokemonAvatar
                 pokemonId={pokemon.id}
                 name={displayName}
                 primaryType={pokemon.types[0]}
                 size={84}
+                locale={locale}
                 isShadow={variant === 'shadow' || pokemon.id.endsWith('_shadow')}
                 variant="artwork"
                 dex={pokemon.dex}
@@ -159,6 +178,18 @@ export const InvestmentRoiPanel: React.FC<{ locale: Locale }> = ({ locale }) => 
               <div>
                 <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">{displayName}</h2>
                 <TypeInlineList types={pokemon.types} iconSize={16} locale={locale} className="mt-1" />
+                <a
+                  href={`/${locale}/raids${encodeSimHash({
+                    attackerId: pokemon.id,
+                    atkFastId: fastMoveId,
+                    atkChargedId: chargedMoveId,
+                    atkLevel: currentLevel,
+                    atkShadow: variant === 'shadow' || pokemon.id.endsWith('_shadow'),
+                  })}`}
+                  className="mt-2 inline-flex items-center rounded-[10px] bg-sky-700 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-sky-800 transition-colors"
+                >
+                  {t.dexDetail.simAttacker}
+                </a>
               </div>
             </div>
 
@@ -179,7 +210,7 @@ export const InvestmentRoiPanel: React.FC<{ locale: Locale }> = ({ locale }) => 
 
               <div className="rounded-[16px] border border-slate-900/[0.08] dark:border-white/[0.1] bg-white/50 dark:bg-white/[0.03] p-4 space-y-1">
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
-                  <Sparkles size={14} />
+                  <EliteTmIcon size={16} />
                   <span>{r.eliteTmTitle}</span>
                 </div>
                 <p className="text-xs text-slate-700 dark:text-slate-200">
@@ -217,13 +248,19 @@ export const InvestmentRoiPanel: React.FC<{ locale: Locale }> = ({ locale }) => 
                       </dd>
                     </div>
                     <div className="flex justify-between">
-                      <dt className="text-slate-500 dark:text-slate-400">{r.dustCost}</dt>
+                      <dt className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+                        <StardustIcon size={14} />
+                        {r.dustCost}
+                      </dt>
                       <dd className="font-mono font-semibold tabular-nums text-slate-900 dark:text-white">
                         {num(m.stardust)}
                       </dd>
                     </div>
                     <div className="flex justify-between">
-                      <dt className="text-slate-500 dark:text-slate-400">{r.candyCost}</dt>
+                      <dt className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+                        <CandyIcon size={14} />
+                        {r.candyCost}
+                      </dt>
                       <dd className="font-mono font-semibold tabular-nums text-slate-900 dark:text-white">
                         {num(m.candy)}
                       </dd>
@@ -267,7 +304,13 @@ export const InvestmentRoiPanel: React.FC<{ locale: Locale }> = ({ locale }) => 
                     {result.coveredBosses.map((b) => (
                       <tr key={b.bossId}>
                         <td className="py-2 pr-3 font-sans font-semibold text-slate-900 dark:text-white">
-                          {localizePokemonName(b.bossName, locale)}
+                          <button
+                            type="button"
+                            onClick={() => openQuickDex(b.bossId)}
+                            className="text-left hover:text-sky-600 dark:hover:text-sky-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded"
+                          >
+                            {localizePokemonName(b.bossName, locale)}
+                          </button>
                         </td>
                         <td className="py-2 px-2 text-right font-bold text-emerald-600 dark:text-emerald-400">
                           {b.effectiveness >= 2.5 ? '2.56×' : '1.6×'}
@@ -288,6 +331,7 @@ export const InvestmentRoiPanel: React.FC<{ locale: Locale }> = ({ locale }) => 
           </section>
         </>
       )}
+      <PokemonQuickDexModal locale={locale} />
     </div>
   );
 };

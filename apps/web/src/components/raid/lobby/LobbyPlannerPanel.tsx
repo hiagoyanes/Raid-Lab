@@ -1,6 +1,6 @@
 // Shareable Duo/Trio/Quad Lobby Planner with live Monte Carlo verdict & PNG share card.
 import React, { useState } from 'react';
-import { Check, Download, Link2, Users } from 'lucide-react';
+import { Check, Download, Link2 } from 'lucide-react';
 import {
   buildDefaultLobbyPlan,
   getDefaultMoveForPokemon,
@@ -13,7 +13,8 @@ import {
   type SavedTeamPokemon,
 } from '@raid-lab/engine';
 import { localizePokemonName, TRANSLATIONS, type Locale } from '@raid-lab/i18n';
-import { PokemonIcon, SegmentedControl } from '@raid-lab/ui';
+import { FriendsIcon, MaxReviveIcon, SegmentedControl } from '@raid-lab/ui';
+import { ClickablePokemonAvatar } from '../../ClickablePokemonAvatar';
 import { BattleProtocolCard } from '../BattleProtocolCard';
 import { MonteCarloSummaryCard } from '../MonteCarloSummaryCard';
 import { PokemonPicker } from '../PokemonPicker';
@@ -124,11 +125,12 @@ export const LobbyPlannerPanel: React.FC<LobbyPlannerPanelProps> = ({ config, sa
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-slate-900/[0.07] dark:border-white/[0.08]">
           <div className="flex items-center gap-3 min-w-0">
             {boss && (
-              <PokemonIcon
+              <ClickablePokemonAvatar
                 pokemonId={boss.id}
                 name={localizePokemonName(boss.name, locale)}
                 primaryType={boss.types[0]}
                 size={56}
+                locale={locale}
                 isShadow={plan.bossShadow}
                 variant="artwork"
                 dex={boss.dex}
@@ -166,7 +168,7 @@ export const LobbyPlannerPanel: React.FC<LobbyPlannerPanelProps> = ({ config, sa
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div className="space-y-1.5">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
-              <Users size={14} />
+              <FriendsIcon size={16} />
               {l.groupSize}
             </span>
             <SegmentedControl
@@ -205,9 +207,12 @@ export const LobbyPlannerPanel: React.FC<LobbyPlannerPanelProps> = ({ config, sa
         {lobbyResult && (
           <div className="space-y-3">
             <MonteCarloSummaryCard mc={lobbyResult.mc} isUpdating={isUpdating} locale={locale} />
-            <div className="rounded-[14px] border border-sky-500/25 bg-sky-500/8 px-4 py-2.5 text-xs text-slate-800 dark:text-slate-100">
-              <strong className="text-sky-700 dark:text-sky-300">{l.relobbyTitle}:</strong>{' '}
-              {l.relobbyAdvice[lobbyResult.relobbyAdvice]}
+            <div className="flex items-start gap-2 rounded-[14px] border border-sky-500/25 bg-sky-500/8 px-4 py-2.5 text-xs text-slate-800 dark:text-slate-100">
+              <MaxReviveIcon size={16} className="mt-0.5" />
+              <span>
+                <strong className="text-sky-700 dark:text-sky-300">{l.relobbyTitle}:</strong>{' '}
+                {l.relobbyAdvice[lobbyResult.relobbyAdvice]}
+              </span>
             </div>
           </div>
         )}

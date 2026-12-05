@@ -5,7 +5,8 @@ import type { BattleConfig, Move, Pokemon } from '@raid-lab/engine/types';
 import { TRANSLATIONS, type Locale } from '@raid-lab/i18n';
 import { PokemonPicker } from './PokemonPicker';
 import { MovePicker } from './MovePicker';
-import { BestBuddyRibbonIcon, ShadowAuraIcon } from '@raid-lab/ui';
+import { BestBuddyRibbonIcon, PokedexIcon, ShadowAuraIcon } from '@raid-lab/ui';
+import { openQuickDex } from '../quickDexBus';
 import { FieldLabel } from '@raid-lab/ui';
 import { InfoTip } from '@raid-lab/ui';
 
@@ -58,6 +59,15 @@ export const AttackerPanel: React.FC<AttackerPanelProps> = ({
           >
             {justSavedToTeam ? <BookmarkCheck size={13} /> : <BookmarkPlus size={13} />}
             <span>{justSavedToTeam ? t.savedToTeamBtn : t.saveToTeamBtn}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => openQuickDex(attacker.id)}
+            title={t.dexDetail.quickDexOpen(attacker.name)}
+            aria-label={t.dexDetail.quickDexOpen(attacker.name)}
+            className="glass-control inline-flex h-7 w-7 items-center justify-center text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+          >
+            <PokedexIcon size={15} />
           </button>
         </div>
         <div className="text-right">

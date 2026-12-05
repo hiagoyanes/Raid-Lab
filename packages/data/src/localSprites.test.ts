@@ -46,9 +46,12 @@ describe('getPokemonArtworkUrls (ADR-008 HD Official Artwork chain)', () => {
     expect(getPokemonArtworkUrls('rayquaza_mega', 384)[0]).toBe(`${OFFICIAL_ARTWORK_BASE_URL}/10079.png`);
   });
 
-  it('falls back cleanly for GO-only or unmapped forms without serving wrong base art first', () => {
-    const armored = getPokemonArtworkUrls('mewtwo_armored', 150);
-    expect(armored[0]).not.toBe(`${OFFICIAL_ARTWORK_BASE_URL}/150.png`);
-    expect(armored.some((u) => u.startsWith('/sprites/'))).toBe(true);
+  it('serves distinct canonical artwork for Mewtwo, Mega X, Mega Y, and GO-exclusive Armored Mewtwo', () => {
+    const base = getPokemonArtworkUrls('mewtwo', 150)[0];
+    const megaX = getPokemonArtworkUrls('mewtwo_mega_x', 150)[0];
+    const megaY = getPokemonArtworkUrls('mewtwo_mega_y', 150)[0];
+    const armored = getPokemonArtworkUrls('mewtwo_armored', 150)[0];
+    expect(armored).toBe('/sprites/pm150.fARMORED.webp');
+    expect(new Set([base, megaX, megaY, armored]).size).toBe(4);
   });
 });

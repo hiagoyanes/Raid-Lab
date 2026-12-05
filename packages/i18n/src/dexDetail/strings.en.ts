@@ -31,5 +31,9 @@ export const dexDetailStringsEN = {
     megaFormsTitle: 'Mega & Primal Transformations',
     shadowVariantsTitle: 'Shadow Variant',
     currentEntryBadge: 'Current',
+    quickDexOpen: (name: string) => `Open quick Pokédex for ${name}`,
+    quickDexClose: 'Close quick Pokédex',
+    quickDexFullPage: 'Full Pokédex',
+    quickDexEvalRoi: 'Analyze ROI',
   },
 } as const;

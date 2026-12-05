@@ -13,7 +13,9 @@ import {
   type PokemonType,
 } from '@raid-lab/engine';
 import { TRANSLATIONS, TYPE_NAMES, type Locale } from '@raid-lab/i18n';
-import { FieldLabel, GlassSelect, PokemonIcon, TypeIcon } from '@raid-lab/ui';
+import { FieldLabel, GlassSelect, PokedexIcon, PokemonIcon, TypeIcon } from '@raid-lab/ui';
+import { PokemonQuickDexModal } from '../PokemonQuickDexModal';
+import { openQuickDex } from '../quickDexBus';
 import { BattleProtocolCard } from '../raid/BattleProtocolCard';
 import { MaxTacticalStudio } from './MaxTacticalStudio';
 
@@ -86,7 +88,18 @@ function TeamSlot({ slot, locale, roster, boss, attacks, selection, onChange }: 
 
   return (
     <fieldset className="glass-panel relative min-w-0 space-y-4 border-rose-700/30 p-4 focus-within:z-20 dark:border-rose-300/30">
-      <legend className="px-1 text-sm font-bold">{pokemonLabel}</legend>
+      <legend className="flex items-center gap-1.5 px-1 text-sm font-bold">
+        <span>{pokemonLabel}</span>
+        <button
+          type="button"
+          onClick={() => openQuickDex(pokemon.id)}
+          title={TRANSLATIONS[locale].dexDetail.quickDexOpen(pokemon.label)}
+          aria-label={TRANSLATIONS[locale].dexDetail.quickDexOpen(pokemon.label)}
+          className="inline-flex h-6 w-6 items-center justify-center rounded-md hover:bg-slate-900/10 dark:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+        >
+          <PokedexIcon size={14} />
+        </button>
+      </legend>
       <GlassSelect
         value={pokemonId}
         options={roster.map(({ id, label, types }) => ({
@@ -245,6 +258,7 @@ export function MaxPlanner({
       />
       <SoloScenario key={boss.id} locale={locale} boss={boss} party={party} attacks={attacks} />
       <BattleProtocolCard mode="max" locale={locale} />
+      <PokemonQuickDexModal locale={locale} />
     </div>
   );
 }

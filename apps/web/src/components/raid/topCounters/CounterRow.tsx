@@ -4,7 +4,7 @@ import { ArrowRight, BookmarkCheck, BookmarkPlus } from 'lucide-react';
 import type { Move, Pokemon, TopCounterEntry, TopCounterSort } from '@raid-lab/engine/types';
 import { isEliteMove } from '@raid-lab/engine';
 import { localizeMoveName, localizePokemonName, TRANSLATIONS, type Locale } from '@raid-lab/i18n';
-import { PokemonIcon } from '@raid-lab/ui';
+import { ClickablePokemonAvatar } from '../../ClickablePokemonAvatar';
 import { TypeIcon, TypeInlineList } from '@raid-lab/ui';
 import { LegacyBadge } from '@raid-lab/ui';
 
@@ -127,11 +127,12 @@ export const TopCounterRow: React.FC<TopCounterRowProps> = ({
       {/* Counter Pokemon */}
       <td className="py-3.5 px-3">
         <div className="flex items-center gap-3 min-w-0">
-          <PokemonIcon
+          <ClickablePokemonAvatar
             pokemonId={entry.pokemon.id}
             name={pName}
             primaryType={entry.pokemon.types[0]}
             size={44}
+            locale={locale}
             isShadow={entry.isShadow}
           />
           <div className="min-w-0">

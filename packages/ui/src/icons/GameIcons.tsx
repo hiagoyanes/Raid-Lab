@@ -1,4 +1,4 @@
-// Hand-drawn SVG icons for game concepts: shadow aura, Mega, Party Power, weather, friendship, raid eggs and more.
+// Game icons: curated Pokémon GO WebP assets (/assets/go/) paired with crisp inline SVGs.
 import React from 'react';
 
 interface IconProps {
@@ -6,45 +6,76 @@ interface IconProps {
   className?: string;
 }
 
+const AssetImg: React.FC<{ src: string; size: number; className?: string }> = ({ src, size, className = '' }) => (
+  <img
+    src={src}
+    alt=""
+    aria-hidden="true"
+    width={size}
+    height={size}
+    loading="lazy"
+    decoding="async"
+    className={`inline-block shrink-0 object-contain ${className}`}
+    style={{ width: size, height: size }}
+  />
+);
+
 export const ShadowAuraIcon: React.FC<IconProps> = ({ size = 18, className = '' }) => (
-  <svg viewBox="0 0 24 24" width={size} height={size} className={className} fill="none" aria-hidden="true">
-    <path
-      d="M12.7 3.2c.6 2.8-1.7 4.4-1.7 6.3 0 1.2.9 2 2 2 1.5 0 2.5-1.5 2.5-3.2 2.4 1.6 3.5 3.9 3.5 6.4 0 3.7-3.1 6.5-7 6.5s-7-2.8-7-6.5c0-3.6 2.3-6.7 4.9-9.1.9-.9 2-1.7 2.8-2.4z"
-      fill="url(#shadowFlameGrad)"
-    />
-    <path
-      d="M12 11.4c1.3 1.4 2.5 2.9 2.5 4.7a2.6 2.6 0 1 1-5.2 0c0-1.8 1.4-3.3 2.7-4.7z"
-      fill="#F5D0FE"
-      fillOpacity="0.88"
-    />
-    <defs>
-      <linearGradient id="shadowFlameGrad" x1="12" y1="3" x2="12" y2="21.2" gradientUnits="userSpaceOnUse">
-        <stop stopColor="#C084FC" />
-        <stop offset="1" stopColor="#6B21A8" />
-      </linearGradient>
-    </defs>
-  </svg>
+  <AssetImg src="/assets/go/icons/shadow.webp" size={size} className={className} />
 );
 
 export const MegaHelixIcon: React.FC<IconProps> = ({ size = 18, className = '' }) => (
-  <svg viewBox="0 0 24 24" width={size} height={size} className={className} fill="none" aria-hidden="true">
-    <circle cx="12" cy="12" r="9.5" fill="url(#megaOrbGrad)" />
-    <path
-      d="M8.6 7.4c2.3 1.6 4.5 2.8 6.8 4.6-2.3 1.8-4.5 3-6.8 4.6M15.4 7.4c-2.3 1.6-4.5 2.8-6.8 4.6 2.3 1.8 4.5 3 6.8 4.6"
-      stroke="#FFFFFF"
-      strokeWidth="2.1"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <defs>
-      <linearGradient id="megaOrbGrad" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
-        <stop stopColor="#38BDF8" />
-        <stop offset="0.5" stopColor="#A855F7" />
-        <stop offset="1" stopColor="#FB7185" />
-      </linearGradient>
-    </defs>
-  </svg>
+  <AssetImg src="/assets/go/icons/mega.webp" size={size} className={className} />
 );
+
+export const PurifiedIcon: React.FC<IconProps> = ({ size = 18, className = '' }) => (
+  <AssetImg src="/assets/go/icons/purified.webp" size={size} className={className} />
+);
+
+export const StardustIcon: React.FC<IconProps> = ({ size = 16, className = '' }) => (
+  <AssetImg src="/assets/go/icons/stardust.webp" size={size} className={className} />
+);
+
+export const CandyIcon: React.FC<IconProps> = ({ size = 16, className = '' }) => (
+  <AssetImg src="/assets/go/icons/candy.webp" size={size} className={className} />
+);
+
+export const RareCandyIcon: React.FC<IconProps> = ({ size = 16, className = '' }) => (
+  <AssetImg src="/assets/go/icons/rare-candy.webp" size={size} className={className} />
+);
+
+export const EliteTmIcon: React.FC<IconProps & { kind?: 'fast' | 'charged' }> = ({
+  size = 16,
+  kind = 'charged',
+  className = '',
+}) => (
+  <AssetImg
+    src={kind === 'fast' ? '/assets/go/icons/elite-fast-tm.webp' : '/assets/go/icons/elite-charged-tm.webp'}
+    size={size}
+    className={className}
+  />
+);
+
+export const RaidPassIcon: React.FC<IconProps & { kind?: 'free' | 'premium' | 'remote' }> = ({
+  size = 18,
+  kind = 'free',
+  className = '',
+}) => <AssetImg src={`/assets/go/icons/raid-pass-${kind}.webp`} size={size} className={className} />;
+
+const WEATHER_ASSET: Record<string, string> = {
+  sunny: '/assets/go/weather/sunny.webp',
+  rainy: '/assets/go/weather/rainy.webp',
+  partly_cloudy: '/assets/go/weather/partly_cloudy.webp',
+  cloudy: '/assets/go/weather/cloudy.webp',
+  windy: '/assets/go/weather/windy.webp',
+  snow: '/assets/go/weather/snow.webp',
+  fog: '/assets/go/weather/fog.webp',
+};
+
+export const GoWeatherIcon: React.FC<IconProps & { weather: string }> = ({ weather, size = 18, className = '' }) => {
+  const src = WEATHER_ASSET[weather] ?? '/assets/go/weather/clear.webp';
+  return <AssetImg src={src} size={size} className={className} />;
+};
 
 export const PartyPowerIcon: React.FC<IconProps> = ({ size = 18, className = '' }) => (
   <svg viewBox="0 0 24 24" width={size} height={size} className={className} fill="none" aria-hidden="true">
@@ -87,7 +118,16 @@ export const FriendshipHeartIcon: React.FC<IconProps & { filled?: boolean }> = (
   </svg>
 );
 
+const OFFICIAL_EGG_ASSET: Record<string, string> = {
+  '1': '/assets/go/icons/raid-egg-t1.webp',
+  '3': '/assets/go/icons/raid-egg-t3.webp',
+  '5': '/assets/go/icons/raid-egg-t5.webp',
+};
+
 export const RaidEggIcon: React.FC<IconProps & { tier: string }> = ({ size = 18, tier, className = '' }) => {
+  if (OFFICIAL_EGG_ASSET[tier]) {
+    return <AssetImg src={OFFICIAL_EGG_ASSET[tier]} size={size} className={className} />;
+  }
   const palette: Record<string, [string, string]> = {
     '1': ['#F472B6', '#FB7185'],
     '3': ['#FACC15', '#F97316'],
@@ -118,12 +158,52 @@ export const RaidEggIcon: React.FC<IconProps & { tier: string }> = ({ size = 18,
   );
 };
 
-export const BestBuddyRibbonIcon: React.FC<IconProps> = ({ size = 16, className = '' }) => (
-  <svg viewBox="0 0 24 24" width={size} height={size} className={className} fill="none" aria-hidden="true">
-    <path d="M8.5 14.5L6.5 21l5.5-2.4L17.5 21l-2-6.5" fill="#F97316" />
-    <circle cx="12" cy="10" r="6" fill="#FB923C" stroke="#FFF7ED" strokeWidth="1.6" />
-    <path d="M12 7.4l.8 1.6 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.3.8-1.6z" fill="#FFFFFF" />
-  </svg>
+export const BestBuddyRibbonIcon: React.FC<IconProps> = ({ size = 18, className = '' }) => (
+  <AssetImg src="/assets/go/icons/best-buddy.webp" size={size} className={className} />
+);
+
+export const ShieldIcon: React.FC<IconProps> = ({ size = 18, className = '' }) => (
+  <AssetImg src="/assets/go/icons/shield.webp" size={size} className={className} />
+);
+
+export const MaxReviveIcon: React.FC<IconProps> = ({ size = 16, className = '' }) => (
+  <AssetImg src="/assets/go/icons/max-revive.webp" size={size} className={className} />
+);
+
+export const PowerUpIcon: React.FC<IconProps> = ({ size = 16, className = '' }) => (
+  <AssetImg src="/assets/go/icons/power-up.webp" size={size} className={className} />
+);
+
+export const BattleIcon: React.FC<IconProps> = ({ size = 16, className = '' }) => (
+  <AssetImg src="/assets/go/icons/battle.webp" size={size} className={className} />
+);
+
+export const DefendIcon: React.FC<IconProps> = ({ size = 16, className = '' }) => (
+  <AssetImg src="/assets/go/icons/defend.webp" size={size} className={className} />
+);
+
+export const FriendsIcon: React.FC<IconProps> = ({ size = 16, className = '' }) => (
+  <AssetImg src="/assets/go/icons/friends.webp" size={size} className={className} />
+);
+
+export const AppraiseIcon: React.FC<IconProps> = ({ size = 16, className = '' }) => (
+  <AssetImg src="/assets/go/icons/appraise.webp" size={size} className={className} />
+);
+
+export const PokedexIcon: React.FC<IconProps> = ({ size = 16, className = '' }) => (
+  <AssetImg src="/assets/go/icons/pokedex.webp" size={size} className={className} />
+);
+
+export const ShinyIcon: React.FC<IconProps> = ({ size = 16, className = '' }) => (
+  <AssetImg src="/assets/go/icons/shiny.webp" size={size} className={className} />
+);
+
+export const LegendaryIcon: React.FC<IconProps> = ({ size = 16, className = '' }) => (
+  <AssetImg src="/assets/go/icons/legendary.webp" size={size} className={className} />
+);
+
+export const AppraisalStarIcon: React.FC<IconProps> = ({ size = 14, className = '' }) => (
+  <AssetImg src="/assets/go/icons/appraisal-star.webp" size={size} className={className} />
 );
 
 export const BrandPokeballIcon: React.FC<IconProps> = ({ size = 28, className = '' }) => (

@@ -1,7 +1,7 @@
 // Team tab, list view: one compact row per saved Pokémon, so a large imported team is easy to scan.
 import React from 'react';
 import { localizeMoveName, TRANSLATIONS, type Locale } from '@raid-lab/i18n';
-import { PokemonIcon } from '@raid-lab/ui';
+import { ClickablePokemonAvatar } from '../../ClickablePokemonAvatar';
 import { TypeIcon } from '@raid-lab/ui';
 import { ShadowAuraIcon } from '@raid-lab/ui';
 import { TeamMemberActions } from './TeamMemberActions';
@@ -25,11 +25,12 @@ export const TeamListRow: React.FC<TeamListRowProps> = ({ entry, locale, onLoad,
         isActive ? 'bg-sky-500/[0.07] dark:bg-sky-400/[0.09]' : 'hover:bg-white/60 dark:hover:bg-white/[0.04]'
       }`}
     >
-      <PokemonIcon
+      <ClickablePokemonAvatar
         pokemonId={pokemon.id}
         name={pokemonName}
         primaryType={pokemon.types[0]}
         size={36}
+        locale={locale}
         isShadow={member.isShadow}
       />
 

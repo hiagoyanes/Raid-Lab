@@ -2,7 +2,7 @@
 export const raidV2StringsEN = {
   raidV2: {
     navWeek: 'This Week',
-    navDatabase: 'Database',
+    navDatabase: 'More',
     party2p: '2P',
     party3p: '3P',
     party4p: '4P',

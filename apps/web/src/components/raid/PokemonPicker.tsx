@@ -6,6 +6,7 @@ import { ALL_TYPES, POKEMON_LIST } from '@raid-lab/engine';
 import { localizePokemonName, TRANSLATIONS, TYPE_NAMES, type Locale } from '@raid-lab/i18n';
 import { PokemonIcon } from '@raid-lab/ui';
 import { TypeIcon, TypeInlineList } from '@raid-lab/ui';
+import { openQuickDex } from '../quickDexBus';
 
 interface PokemonPickerProps {
   selected: Pokemon;
@@ -79,9 +80,10 @@ export const PokemonPicker: React.FC<PokemonPickerProps> = ({
         <div className="flex flex-col items-center text-center pt-1 pb-1">
           <button
             type="button"
-            onClick={() => setOpen((prev) => !prev)}
-            aria-label={ariaLabel}
-            className="group relative flex items-center justify-center rounded-full p-2 transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+            onClick={() => openQuickDex(selected.id)}
+            aria-label={t.dexDetail.quickDexOpen(selectedDisplayName)}
+            title={t.dexDetail.quickDexOpen(selectedDisplayName)}
+            className="group relative flex items-center justify-center rounded-full p-2 transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 cursor-pointer"
           >
             <PokemonIcon
               pokemonId={selected.id}

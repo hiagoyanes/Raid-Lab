@@ -146,6 +146,28 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             </button>
           </div>
         </div>
+        {/* Compact Portal Switcher Strip (desktop): prevents getting trapped inside /raids */}
+        <nav
+          aria-label="Portal navigation"
+          className="mx-auto mt-1.5 hidden md:flex max-w-[1360px] items-center justify-center gap-1.5 text-[11px] font-semibold"
+        >
+          {[
+            { href: `/${locale}/`, label: t.raidV2.navWeek },
+            { href: `/${locale}/max/`, label: t.maxLab.nav },
+            { href: `/${locale}/roi/`, label: t.roi.navRoiBox },
+            { href: `/${locale}/dex/`, label: t.portal.navDex },
+            { href: `/${locale}/events/`, label: t.events.nav },
+            { href: `/${locale}/tools/`, label: t.portal.navTools },
+          ].map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="rounded-full border border-slate-900/[0.07] dark:border-white/[0.09] bg-white/60 dark:bg-slate-900/55 px-3 py-1 text-slate-600 hover:text-slate-900 hover:bg-white/90 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/80 transition-colors backdrop-blur-md"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
       </header>
     </>
   );

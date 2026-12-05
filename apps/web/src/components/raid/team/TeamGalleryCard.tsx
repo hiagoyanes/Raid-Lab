@@ -1,7 +1,7 @@
 // Team tab, gallery view: one card per saved Pokémon with its moves and live result against the boss.
 import React from 'react';
 import { localizeMoveName, TRANSLATIONS, type Locale } from '@raid-lab/i18n';
-import { PokemonIcon } from '@raid-lab/ui';
+import { ClickablePokemonAvatar } from '../../ClickablePokemonAvatar';
 import { TypeIcon, TypeInlineList } from '@raid-lab/ui';
 import { BestBuddyRibbonIcon, ShadowAuraIcon } from '@raid-lab/ui';
 import { TeamMemberActions } from './TeamMemberActions';
@@ -39,11 +39,12 @@ export const TeamGalleryCard: React.FC<TeamGalleryCardProps> = ({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <PokemonIcon
+          <ClickablePokemonAvatar
             pokemonId={pokemon.id}
             name={pokemonName}
             primaryType={pokemon.types[0]}
             size={52}
+            locale={locale}
             isShadow={member.isShadow}
           />
           <div className="min-w-0">
