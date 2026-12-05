@@ -1,7 +1,7 @@
 // 30-Second Battle Protocol card: 3 scannable survival rules ready to screenshot for WhatsApp/Discord.
 import React from 'react';
-import { ShieldAlert } from 'lucide-react';
 import { TRANSLATIONS, type Locale } from '@raid-lab/i18n';
+import { ShadowAuraIcon, ShieldIcon } from '@raid-lab/ui';
 
 export type BattleProtocolMode = 'superMega' | 'shadow' | 'max';
 
@@ -17,9 +17,9 @@ const MODE_TONES: Record<BattleProtocolMode, string> = {
 };
 
 const BADGE_TONES: Record<BattleProtocolMode, string> = {
-  superMega: 'bg-amber-600 text-white',
+  superMega: 'bg-amber-700 text-white',
   shadow: 'bg-purple-700 text-white',
-  max: 'bg-rose-600 text-white',
+  max: 'bg-rose-700 text-white',
 };
 
 export const BattleProtocolCard: React.FC<BattleProtocolCardProps> = ({ mode, locale }) => {
@@ -33,7 +33,7 @@ export const BattleProtocolCard: React.FC<BattleProtocolCardProps> = ({ mode, lo
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <ShieldAlert size={16} className="shrink-0" aria-hidden="true" />
+          {mode === 'shadow' ? <ShadowAuraIcon size={18} /> : <ShieldIcon size={18} />}
           <h3 className="text-xs sm:text-sm font-extrabold tracking-tight">{l.protocolTitle}</h3>
           <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${BADGE_TONES[mode]}`}>{spec.badge}</span>
         </div>

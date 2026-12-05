@@ -158,12 +158,52 @@ export const RaidEggIcon: React.FC<IconProps & { tier: string }> = ({ size = 18,
   );
 };
 
-export const BestBuddyRibbonIcon: React.FC<IconProps> = ({ size = 16, className = '' }) => (
-  <svg viewBox="0 0 24 24" width={size} height={size} className={className} fill="none" aria-hidden="true">
-    <path d="M8.5 14.5L6.5 21l5.5-2.4L17.5 21l-2-6.5" fill="#F97316" />
-    <circle cx="12" cy="10" r="6" fill="#FB923C" stroke="#FFF7ED" strokeWidth="1.6" />
-    <path d="M12 7.4l.8 1.6 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.3.8-1.6z" fill="#FFFFFF" />
-  </svg>
+export const BestBuddyRibbonIcon: React.FC<IconProps> = ({ size = 18, className = '' }) => (
+  <AssetImg src="/assets/go/icons/best-buddy.webp" size={size} className={className} />
+);
+
+export const ShieldIcon: React.FC<IconProps> = ({ size = 18, className = '' }) => (
+  <AssetImg src="/assets/go/icons/shield.webp" size={size} className={className} />
+);
+
+export const MaxReviveIcon: React.FC<IconProps> = ({ size = 16, className = '' }) => (
+  <AssetImg src="/assets/go/icons/max-revive.webp" size={size} className={className} />
+);
+
+export const PowerUpIcon: React.FC<IconProps> = ({ size = 16, className = '' }) => (
+  <AssetImg src="/assets/go/icons/power-up.webp" size={size} className={className} />
+);
+
+export const BattleIcon: React.FC<IconProps> = ({ size = 16, className = '' }) => (
+  <AssetImg src="/assets/go/icons/battle.webp" size={size} className={className} />
+);
+
+export const DefendIcon: React.FC<IconProps> = ({ size = 16, className = '' }) => (
+  <AssetImg src="/assets/go/icons/defend.webp" size={size} className={className} />
+);
+
+export const FriendsIcon: React.FC<IconProps> = ({ size = 16, className = '' }) => (
+  <AssetImg src="/assets/go/icons/friends.webp" size={size} className={className} />
+);
+
+export const AppraiseIcon: React.FC<IconProps> = ({ size = 16, className = '' }) => (
+  <AssetImg src="/assets/go/icons/appraise.webp" size={size} className={className} />
+);
+
+export const PokedexIcon: React.FC<IconProps> = ({ size = 16, className = '' }) => (
+  <AssetImg src="/assets/go/icons/pokedex.webp" size={size} className={className} />
+);
+
+export const ShinyIcon: React.FC<IconProps> = ({ size = 16, className = '' }) => (
+  <AssetImg src="/assets/go/icons/shiny.webp" size={size} className={className} />
+);
+
+export const LegendaryIcon: React.FC<IconProps> = ({ size = 16, className = '' }) => (
+  <AssetImg src="/assets/go/icons/legendary.webp" size={size} className={className} />
+);
+
+export const AppraisalStarIcon: React.FC<IconProps> = ({ size = 14, className = '' }) => (
+  <AssetImg src="/assets/go/icons/appraisal-star.webp" size={size} className={className} />
 );
 
 export const BrandPokeballIcon: React.FC<IconProps> = ({ size = 28, className = '' }) => (
