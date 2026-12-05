@@ -1,6 +1,6 @@
 // Investment ROI Planner: Lv. 30->40 vs. 40->50 efficiency, Meta Coverage Index & Elite TM delta.
 import React, { useMemo, useState } from 'react';
-import { Sparkles, TrendingUp } from 'lucide-react';
+import { TrendingUp } from 'lucide-react';
 import {
   analyzeInvestmentRoi,
   getDefaultMoveForPokemon,
@@ -11,7 +11,15 @@ import {
   type RoiVerdict,
 } from '@raid-lab/engine';
 import { localizeMoveName, localizePokemonName, TRANSLATIONS, type Locale } from '@raid-lab/i18n';
-import { GlassSelect, PokemonIcon, SegmentedControl, TypeInlineList } from '@raid-lab/ui';
+import {
+  CandyIcon,
+  EliteTmIcon,
+  GlassSelect,
+  PokemonIcon,
+  SegmentedControl,
+  StardustIcon,
+  TypeInlineList,
+} from '@raid-lab/ui';
 import { PokemonPicker } from '../raid/PokemonPicker';
 
 const LEVEL_PRESETS = [15, 20, 25, 30, 35, 40] as const;
@@ -179,7 +187,7 @@ export const InvestmentRoiPanel: React.FC<{ locale: Locale }> = ({ locale }) => 
 
               <div className="rounded-[16px] border border-slate-900/[0.08] dark:border-white/[0.1] bg-white/50 dark:bg-white/[0.03] p-4 space-y-1">
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
-                  <Sparkles size={14} />
+                  <EliteTmIcon size={16} />
                   <span>{r.eliteTmTitle}</span>
                 </div>
                 <p className="text-xs text-slate-700 dark:text-slate-200">
@@ -217,13 +225,19 @@ export const InvestmentRoiPanel: React.FC<{ locale: Locale }> = ({ locale }) => 
                       </dd>
                     </div>
                     <div className="flex justify-between">
-                      <dt className="text-slate-500 dark:text-slate-400">{r.dustCost}</dt>
+                      <dt className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+                        <StardustIcon size={14} />
+                        {r.dustCost}
+                      </dt>
                       <dd className="font-mono font-semibold tabular-nums text-slate-900 dark:text-white">
                         {num(m.stardust)}
                       </dd>
                     </div>
                     <div className="flex justify-between">
-                      <dt className="text-slate-500 dark:text-slate-400">{r.candyCost}</dt>
+                      <dt className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+                        <CandyIcon size={14} />
+                        {r.candyCost}
+                      </dt>
                       <dd className="font-mono font-semibold tabular-nums text-slate-900 dark:text-white">
                         {num(m.candy)}
                       </dd>

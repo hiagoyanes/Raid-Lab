@@ -233,9 +233,12 @@ const POKEAPI_FORM_IDS: Record<string, number> = {
 const FORM_SUFFIX_RE =
   /_(mega(?:_[xy])?|primal|alolan|galarian|hisuian|paldean|origin|therian|armored|crowned(?:_sword|_shield)?|dusk_mane|dawn_wings|ultra|black|white|unbound|attack|defense|speed|zen|complete|10|blade|pirouette|resolute|female|midnight|dusk|dawn|school|pom_pom|pau|sensu|ice|rapid_strike)$/;
 
+/** Pokémon GO-exclusive forms whose local game icon is the canonical artwork. */
+const GO_EXCLUSIVE_FORMS = new Set(['mewtwo_armored']);
+
 /**
  * Two-tier HD artwork chain for hero showcases (/dex/[id], boss headers, share cards):
- * 1) Official Artwork HD (PokeAPI variety ID or base dex),
+ * 1) Official Artwork HD (PokeAPI variety ID or base dex), or canonical local GO asset for GO-exclusive forms,
  * 2) Showdown HOME HD render,
  * 3) Local trimmed WebP icon (zero-network offline fallback).
  */
@@ -246,10 +249,13 @@ export function getPokemonArtworkUrls(pokemonId: string, dex?: number): string[]
   };
 
   const cleanId = pokemonId.replace(/_shadow$/, '');
+  const local = LOCAL_SPRITES[pokemonId] ?? LOCAL_SPRITES[cleanId];
   const formVarietyId = POKEAPI_FORM_IDS[cleanId];
   const validDex = typeof dex === 'number' && Number.isInteger(dex) && dex >= 1 && dex <= 1025 ? dex : null;
 
-  if (formVarietyId) {
+  if (GO_EXCLUSIVE_FORMS.has(cleanId) && local) {
+    pushUnique(`/sprites/${local}`);
+  } else if (formVarietyId) {
     pushUnique(`${OFFICIAL_ARTWORK_BASE_URL}/${formVarietyId}.png`);
   } else if (validDex && !FORM_SUFFIX_RE.test(cleanId)) {
     pushUnique(`${OFFICIAL_ARTWORK_BASE_URL}/${validDex}.png`);
@@ -258,7 +264,6 @@ export function getPokemonArtworkUrls(pokemonId: string, dex?: number): string[]
   const slug = toShowdownSlug(pokemonId);
   pushUnique(`https://play.pokemonshowdown.com/sprites/home/${slug}.png`);
 
-  const local = LOCAL_SPRITES[pokemonId] ?? LOCAL_SPRITES[cleanId];
   if (local) pushUnique(`/sprites/${local}`);
 
   if (validDex) {

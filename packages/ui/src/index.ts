@@ -7,11 +7,18 @@ export {
   AdventureEffectIcon,
   BestBuddyRibbonIcon,
   BrandPokeballIcon,
+  CandyIcon,
+  EliteTmIcon,
   FriendshipHeartIcon,
+  GoWeatherIcon,
   MegaHelixIcon,
   PartyPowerIcon,
+  PurifiedIcon,
   RaidEggIcon,
+  RaidPassIcon,
+  RareCandyIcon,
   ShadowAuraIcon,
+  StardustIcon,
   WeatherBoostIcon,
 } from './icons/GameIcons';
 export { PokemonIcon } from './icons/PokemonIcon';
