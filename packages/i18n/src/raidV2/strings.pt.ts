@@ -2,7 +2,7 @@
 export const raidV2StringsPT = {
   raidV2: {
     navWeek: 'Semana',
-    navDatabase: 'Referência',
+    navDatabase: 'Mais',
     party2p: '2 jog.',
     party3p: '3 jog.',
     party4p: '4 jog.',

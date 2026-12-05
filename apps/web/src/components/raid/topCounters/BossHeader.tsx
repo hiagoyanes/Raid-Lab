@@ -10,7 +10,7 @@ import {
   TYPE_NAMES,
   type Locale,
 } from '@raid-lab/i18n';
-import { PokemonIcon } from '@raid-lab/ui';
+import { ClickablePokemonAvatar } from '../../ClickablePokemonAvatar';
 import { TypeIcon, TypeInlineList } from '@raid-lab/ui';
 import { ShadowAuraIcon } from '@raid-lab/ui';
 import { PokemonPicker } from '../PokemonPicker';
@@ -48,11 +48,12 @@ export const TopCountersBossHeader: React.FC<TopCountersBossHeaderProps> = ({
         {/* Left: Selected Raid Boss */}
         <div className="flex items-center gap-4 sm:gap-5 min-w-0">
           <div className="shrink-0">
-            <PokemonIcon
+            <ClickablePokemonAvatar
               pokemonId={defender.id}
               name={defenderName}
               primaryType={defTypes[0]}
               size={84}
+              locale={locale}
               isShadow={config.bossShadow}
               variant="artwork"
               dex={defender.dex}

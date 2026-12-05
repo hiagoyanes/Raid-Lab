@@ -27,6 +27,7 @@ import { MovesetRankingPanel } from './MovesetRankingPanel';
 import { ComparePanel } from './ComparePanel';
 import { TopCountersPanel } from './TopCountersPanel';
 import { LobbyPlannerPanel } from './lobby/LobbyPlannerPanel';
+import { PokemonQuickDexModal } from '../PokemonQuickDexModal';
 import { hasLobbyHash } from './lobby/lobbyUrl';
 import { TeamPanel } from './TeamPanel';
 import { MethodPanel } from './MethodPanel';
@@ -478,6 +479,7 @@ export default function RaidApp({ initialLocale, homeHref, localeSwitchHref, pri
           ))}
         </nav>
       </div>
+      <PokemonQuickDexModal locale={locale} />
     </div>
   );
 }

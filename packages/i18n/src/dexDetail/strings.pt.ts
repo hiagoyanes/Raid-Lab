@@ -31,5 +31,9 @@ export const dexDetailStringsPT = {
     megaFormsTitle: 'Transformações Mega & Primitivas',
     shadowVariantsTitle: 'Variante Sombrosa',
     currentEntryBadge: 'Atual',
+    quickDexOpen: (name: string) => `Abrir ficha rápida de ${name}`,
+    quickDexClose: 'Fechar ficha rápida',
+    quickDexFullPage: 'Ficha completa',
+    quickDexEvalRoi: 'Avaliar ROI',
   },
 } as const;

@@ -13,7 +13,8 @@ import {
   type SavedTeamPokemon,
 } from '@raid-lab/engine';
 import { localizePokemonName, TRANSLATIONS, type Locale } from '@raid-lab/i18n';
-import { FriendsIcon, MaxReviveIcon, PokemonIcon, SegmentedControl } from '@raid-lab/ui';
+import { FriendsIcon, MaxReviveIcon, SegmentedControl } from '@raid-lab/ui';
+import { ClickablePokemonAvatar } from '../../ClickablePokemonAvatar';
 import { BattleProtocolCard } from '../BattleProtocolCard';
 import { MonteCarloSummaryCard } from '../MonteCarloSummaryCard';
 import { PokemonPicker } from '../PokemonPicker';
@@ -124,11 +125,12 @@ export const LobbyPlannerPanel: React.FC<LobbyPlannerPanelProps> = ({ config, sa
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-slate-900/[0.07] dark:border-white/[0.08]">
           <div className="flex items-center gap-3 min-w-0">
             {boss && (
-              <PokemonIcon
+              <ClickablePokemonAvatar
                 pokemonId={boss.id}
                 name={localizePokemonName(boss.name, locale)}
                 primaryType={boss.types[0]}
                 size={56}
+                locale={locale}
                 isShadow={plan.bossShadow}
                 variant="artwork"
                 dex={boss.dex}
